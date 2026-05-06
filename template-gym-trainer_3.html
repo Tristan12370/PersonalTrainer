@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Trainer Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0A0A0A;--bg2:#111111;--bg3:#1A1A1A;
+  --text:#FFFFFF;--muted:#888;--dim:#444;--border:#222;
+  --accent:#FF3D00;--accent2:#CC3000;--gold:#FFB800;
+  --display:'Barlow Condensed',sans-serif;--body:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;}
+
+/* NAV */
+nav{padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--display);font-size:1.4rem;font-weight:900;letter-spacing:0.05em;text-transform:uppercase;color:var(--text);text-decoration:none;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.82rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--accent);color:#fff;padding:0.6rem 1.5rem;font-family:var(--display);font-size:0.85rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background 0.2s;}
+.nav-cta:hover{background:var(--accent2);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{padding:7rem 3rem 5rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;}
+.hero-left::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:linear-gradient(var(--accent),transparent);}
+.hero-tag{font-family:var(--display);font-size:0.75rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem;}
+.hero-tag::before{content:'';width:30px;height:2px;background:var(--accent);}
+.hero h1{font-family:var(--display);font-size:clamp(4rem,7vw,8rem);font-weight:900;line-height:0.88;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero h1 .red{color:var(--accent);}
+.hero-desc{font-size:1rem;color:var(--muted);line-height:1.8;max-width:440px;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-red{background:var(--accent);color:#fff;padding:1rem 2.5rem;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background 0.2s;display:inline-block;}
+.btn-red:hover{background:var(--accent2);}
+.btn-border{border:1px solid var(--border);color:var(--muted);padding:1rem 2rem;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;}
+.btn-border:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{display:flex;gap:2.5rem;}
+.hero-stat-num{font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--accent);line-height:1;}
+.hero-stat-label{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+.hero-right{background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:12rem;position:relative;overflow:hidden;}
+.hero-right-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(10,10,10,0.5));height:200px;}
+
+/* PROGRAMS */
+.programs-section{padding:6rem 3rem;max-width:1200px;margin:0 auto;}
+.section-header{margin-bottom:3rem;}
+.section-kicker{font-family:var(--display);font-size:0.7rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+.section-h2{font-family:var(--display);font-size:clamp(2.5rem,4vw,4rem);font-weight:900;text-transform:uppercase;letter-spacing:0.02em;line-height:1.0;}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.program-card{background:var(--bg);padding:2rem;transition:background 0.3s;cursor:pointer;}
+.program-card:hover{background:var(--bg2);}
+.program-icon{font-size:2.5rem;margin-bottom:1rem;}
+.program-num{font-family:var(--display);font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--dim);margin-bottom:0.4rem;}
+.program-name{font-family:var(--display);font-size:1.4rem;font-weight:900;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.5rem;}
+.program-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;}
+.program-duration{font-family:var(--display);font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);}
+
+/* TRANSFORMATION */
+.transform-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6rem 3rem;}
+.transform-inner{max-width:1100px;margin:0 auto;}
+.transform-header{text-align:center;margin-bottom:3.5rem;}
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.result-card{background:var(--bg3);border:1px solid var(--border);padding:1.5rem;text-align:center;}
+.result-before-after{display:flex;justify-content:center;gap:1rem;margin-bottom:1rem;}
+.result-photo{width:80px;height:80px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.result-arrow{font-size:1.2rem;color:var(--accent);display:flex;align-items:center;}
+.result-name{font-family:var(--display);font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.2rem;}
+.result-change{font-family:var(--display);font-size:1.2rem;font-weight:900;color:var(--accent);}
+.result-time{font-size:0.72rem;color:var(--dim);}
+.result-quote{font-size:0.8rem;color:var(--muted);margin-top:0.8rem;line-height:1.6;font-style:italic;}
+
+/* PRICING */
+.pricing-section{padding:6rem 3rem;max-width:1100px;margin:0 auto;}
+.pricing-header{text-align:center;margin-bottom:3.5rem;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.price-plan{background:var(--bg);padding:2.5rem 2rem;}
+.price-plan.popular{background:var(--accent);position:relative;}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-family:var(--display);font-size:0.65rem;font-weight:700;letter-spacing:0.15em;padding:0.2rem 0.8rem;text-transform:uppercase;}
+.plan-name{font-family:var(--display);font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.price-plan.popular .plan-name{color:rgba(255,255,255,0.6);}
+.plan-price{font-family:var(--display);font-size:3.5rem;font-weight:900;line-height:1;margin-bottom:0.3rem;}
+.plan-period{font-size:0.8rem;color:var(--muted);}
+.price-plan.popular .plan-period{color:rgba(255,255,255,0.6);}
+.plan-divider{height:1px;background:var(--border);margin:1.5rem 0;}
+.price-plan.popular .plan-divider{background:rgba(255,255,255,0.2);}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:2rem;}
+.plan-features li{font-size:0.85rem;color:var(--muted);display:flex;gap:0.5rem;}
+.price-plan.popular .plan-features li{color:rgba(255,255,255,0.8);}
+.plan-features li::before{content:'✓';color:var(--accent);font-weight:700;}
+.price-plan.popular .plan-features li::before{color:#fff;}
+.plan-cta{display:block;text-align:center;padding:0.9rem;font-family:var(--display);font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;}
+.plan-cta-dark{background:var(--bg2);color:var(--text);}
+.plan-cta-dark:hover{background:var(--bg3);}
+.plan-cta-white{background:#fff;color:var(--accent);}
+.plan-cta-white:hover{opacity:0.9;}
+
+/* CTA */
+.cta-section{background:var(--accent);padding:6rem 3rem;text-align:center;}
+.cta-section h2{font-family:var(--display);font-size:clamp(3rem,6vw,6rem);font-weight:900;text-transform:uppercase;letter-spacing:0.02em;line-height:1;margin-bottom:1rem;}
+.cta-section p{font-size:1rem;color:rgba(255,255,255,0.7);margin-bottom:2.5rem;}
+.btn-white-cta{background:#fff;color:var(--accent);padding:1rem 3rem;font-family:var(--display);font-weight:900;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:opacity 0.2s;}
+.btn-white-cta:hover{opacity:0.9;}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:var(--display);font-size:1.1rem;font-weight:900;text-transform:uppercase;color:var(--text);}
+.footer-logo span{color:var(--accent);}
+.footer-copy{font-size:0.75rem;color:var(--dim);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.75rem;color:var(--dim);text-decoration:none;}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left,.programs-section,.transform-section,.pricing-section,.cta-section{padding:5rem 1.5rem;}
+  .programs-grid,.pricing-grid{grid-template-columns:1fr;gap:1rem;background:none;}
+  .results-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-logo" id="nav-logo"></a>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta" id="nav-cta"></a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag" id="hero-tag"></div>
+    <h1 id="hero-title"></h1>
+    <p class="hero-desc" id="hero-desc"></p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-red" id="hero-cta1"></a>
+      <a href="#programs" class="btn-border" id="hero-cta2"></a>
+    </div>
+    <div class="hero-stats" id="hero-stats"></div>
+  </div>
+  <div class="hero-right" style="background:var(--bg2);padding:0;">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&h=1200&fit=crop&auto=format" alt="Gym training" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="hero-right-overlay"></div>
+  </div>
+</section>
+
+<section class="programs-section" id="programs">
+  <div class="section-header reveal">
+    <p class="section-kicker">Programs</p>
+    <h2 class="section-h2" id="prog-h2"></h2>
+  </div>
+  <div class="programs-grid" id="programs-grid"></div>
+</section>
+
+<section class="transform-section" id="results">
+  <div class="transform-inner">
+    <div class="transform-header reveal">
+      <p class="section-kicker">Real results</p>
+      <h2 class="section-h2" id="results-h2"></h2>
+    </div>
+    <div class="results-grid" id="results-grid"></div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+  <div class="pricing-header reveal">
+    <p class="section-kicker">Pricing</p>
+    <h2 class="section-h2" id="price-h2"></h2>
+  </div>
+  <div class="pricing-grid" id="pricing-grid"></div>
+</section>
+
+<section class="cta-section">
+  <h2 id="cta-h2"></h2>
+  <p id="cta-sub"></p>
+  <a href="#contact" class="btn-white-cta" id="cta-btn"></a>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" style="background:var(--bg2);padding:5rem 3rem;border-top:1px solid var(--border);">
+  <div style="max-width:900px;margin:0 auto;">
+    <p style="font-family:var(--display);font-size:0.7rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;">Get in touch</p>
+    <h2 style="font-family:var(--display);font-size:clamp(2rem,4vw,3.5rem);font-weight:900;text-transform:uppercase;margin-bottom:2.5rem;" id="contact-title"></h2>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;" id="contact-cards"></div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo" id="footer-logo"></span>
+  <span class="footer-copy" id="footer-copy"></span>
+  <div class="footer-links"><a href="mailto:privacy@ironform.co.uk">Privacy</a><a href="mailto:legal@ironform.co.uk">Terms</a><a href="#contact">Contact</a></div>
+</footer>
+
+<script>
+const CONFIG = {
+  brand: "Iron<span style='color:var(--accent)'>Form</span>",
+  navCta: "Start now",
+  year: 2025,
+  hero: {
+    tag: "Elite Personal Training",
+    title: `TRAIN<br><span class="red">HARDER.</span><br>LIVE STRONGER.`,
+    desc: "Science-based training programs built around your goals. Whether you're just starting or competing at elite level — we get you there faster.",
+    cta1: "Start your journey",
+    cta2: "View programs",
+    emoji: "💪",
+    stats: [
+      { num:"850+", label:"Clients transformed" },
+      { num:"12", label:"Years experience" },
+      { num:"98%", label:"Goal achievement rate" },
+    ]
+  },
+  programs: {
+    h2: "Choose your path",
+    items: [
+      { icon:"🏋️", num:"01", name:"Strength", desc:"Build raw, functional strength with progressive overload programming designed to add mass and power.", duration:"12 weeks · 4x/week" },
+      { icon:"🔥", num:"02", name:"Fat Loss", desc:"High-intensity metabolic training combined with precision nutrition to strip fat while preserving muscle.", duration:"8 weeks · 5x/week" },
+      { icon:"🏃", num:"03", name:"Athletic", desc:"Sport-specific conditioning, explosive power, and movement quality for athletes at all levels.", duration:"16 weeks · 5x/week" },
+    ]
+  },
+  results: {
+    h2: "Real clients. Real results.",
+    items: [
+      { before:"🧑", after:"💪", name:"Marcus T.", change:"-18kg", time:"12 weeks", quote:"I've tried everything. This finally worked." },
+      { before:"👩", after:"🏆", name:"Sarah K.", change:"+8kg muscle", time:"16 weeks", quote:"Never felt stronger in my life." },
+      { before:"🧑", after:"⚡", name:"James R.", change:"10k PR", time:"8 weeks", quote:"Shaved 4 minutes off my best time." },
+      { before:"👩", after:"🔥", name:"Emma L.", change:"-12% body fat", time:"10 weeks", quote:"My confidence is completely transformed." },
+    ]
+  },
+  pricing: {
+    h2: "Simple pricing. Maximum results.",
+    plans: [
+      { name:"Starter", price:"£149", period:"/month", popular:false, features:["Custom workout plan","Weekly check-in","App access","Nutrition guide","Email support"] },
+      { name:"Elite", price:"£299", period:"/month", popular:true, features:["Everything in Starter","3x weekly coaching calls","Daily check-ins","Macro tracking","Priority support","Form video reviews"] },
+      { name:"Team", price:"£199", period:"/person/month", popular:false, features:["Everything in Elite","Group coaching","Team challenges","Monthly workshops","Dedicated group chat"] },
+    ]
+  },
+  cta: { h2:"START TODAY.", sub:"No excuses. No delays. Your best body is waiting.", btn:"Book your free consultation" },
+  contact: {
+    title: "Book your free consultation",
+    cards: [
+      { icon:"📞", label:"Call or WhatsApp", value:"+44 7700 000000", href:"tel:+447700000000" },
+      { icon:"✉️", label:"Email us", value:"hello@ironform.co.uk", href:"mailto:hello@ironform.co.uk" },
+      { icon:"📍", label:"Our gym", value:"12 Fitness Lane, London EC1A 1BB", href:"#" },
+    ]
+  },
+};
+
+document.getElementById('nav-logo').innerHTML = CONFIG.brand;
+document.getElementById('nav-cta').textContent = CONFIG.navCta;
+document.getElementById('hero-tag').textContent = CONFIG.hero.tag;
+document.getElementById('hero-title').innerHTML = CONFIG.hero.title;
+document.getElementById('hero-desc').textContent = CONFIG.hero.desc;
+document.getElementById('hero-cta1').textContent = CONFIG.hero.cta1;
+document.getElementById('hero-cta2').textContent = CONFIG.hero.cta2;
+// hero emoji removed (replaced with Unsplash photo)
+document.getElementById('prog-h2').textContent = CONFIG.programs.h2;
+document.getElementById('results-h2').textContent = CONFIG.results.h2;
+document.getElementById('price-h2').textContent = CONFIG.pricing.h2;
+document.getElementById('cta-h2').textContent = CONFIG.cta.h2;
+document.getElementById('cta-sub').textContent = CONFIG.cta.sub;
+document.getElementById('cta-btn').textContent = CONFIG.cta.btn;
+document.getElementById('footer-logo').innerHTML = CONFIG.brand;
+document.getElementById('footer-copy').textContent = `© ${CONFIG.year} IronForm. All rights reserved.`;
+
+// Contact section
+if(document.getElementById('contact-title')) {
+  document.getElementById('contact-title').textContent = CONFIG.contact.title;
+  document.getElementById('contact-cards').innerHTML = CONFIG.contact.cards.map(c=>`
+    <div style="background:var(--bg3);border:1px solid var(--border);padding:2rem;text-align:center;flex:1;min-width:200px;">
+      <div style="font-size:2rem;margin-bottom:0.8rem;">${c.icon}</div>
+      <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">${c.label}</div>
+      <a href="${c.href}" style="font-size:0.92rem;color:var(--text);text-decoration:none;display:block;transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">${c.value}</a>
+    </div>`).join('');
+}
+
+document.getElementById('hero-stats').innerHTML = CONFIG.hero.stats.map(s=>`<div class="hero-stat"><div class="hero-stat-num">${s.num}</div><div class="hero-stat-label">${s.label}</div></div>`).join('');
+document.getElementById('programs-grid').innerHTML = CONFIG.programs.items.map(p=>`<div class="program-card reveal"><div class="program-icon">${p.icon}</div><div class="program-num">${p.num}</div><div class="program-name">${p.name}</div><div class="program-desc">${p.desc}</div><div class="program-duration">${p.duration}</div></div>`).join('');
+document.getElementById('results-grid').innerHTML = CONFIG.results.items.map(r=>`<div class="result-card reveal"><div class="result-before-after"><div class="result-photo">${r.before}</div><div class="result-arrow">→</div><div class="result-photo">${r.after}</div></div><div class="result-name">${r.name}</div><div class="result-change">${r.change}</div><div class="result-time">in ${r.time}</div><div class="result-quote">"${r.quote}"</div></div>`).join('');
+document.getElementById('pricing-grid').innerHTML = CONFIG.pricing.plans.map(p=>`<div class="price-plan ${p.popular?'popular':''}">
+  ${p.popular?'<div class="pop-badge">Most popular</div>':''}
+  <div class="plan-name">${p.name}</div>
+  <div class="plan-price">${p.price}</div>
+  <div class="plan-period">${p.period}</div>
+  <div class="plan-divider"></div>
+  <ul class="plan-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+  <a href="#contact" class="plan-cta ${p.popular?'plan-cta-white':'plan-cta-dark'}">Get started</a>
+</div>`).join('');
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
